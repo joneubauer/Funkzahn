@@ -61,7 +61,7 @@
   --border: #2a2a2a;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(72px + var(--gigbar-h) + 8px); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(72px + var(--gigbar-h)); }
 body {
   font-family: 'Space Grotesk', sans-serif;
   background: var(--black);
@@ -443,7 +443,7 @@ footer { border-top: 1px solid var(--black-3); padding: 40px clamp(16px, 5vw, 60
   border-radius: 10px;
 }
 .banner-sticky {
-  position: sticky; top: calc(72px + var(--gigbar-h) + 18px);
+  position: sticky; top: calc(72px + var(--gigbar-h));
   aspect-ratio: 5 / 3;
   width: 100%;
   border-radius: 10px; overflow: hidden;
@@ -483,6 +483,7 @@ footer { border-top: 1px solid var(--black-3); padding: 40px clamp(16px, 5vw, 60
 .horn-divider .horn { font-size: 22px; }
 /* Decorative corner accent in sections */
 .deco-section { position: relative; overflow: hidden; }
+.section:has(> .banner-wrap:first-child) { padding-top: 0; }
 .deco-note {
   position: absolute; font-size: clamp(80px, 12vw, 160px); opacity: 0.03;
   pointer-events: none; user-select: none; color: var(--orange);
@@ -780,8 +781,7 @@ footer { border-top: 1px solid var(--black-3); padding: 40px clamp(16px, 5vw, 60
 @media (max-width: 768px) {
   /* Sticky offsets account for nav + Gig-Leiste */
   :root { --gigbar-h: 78px; }
-  html { scroll-padding-top: calc(72px + var(--gigbar-h) + 8px); }
-  .banner-sticky { top: calc(72px + var(--gigbar-h) - 4px); }
+  html { scroll-padding-top: calc(72px + var(--gigbar-h)); }
   .banner-wrap { aspect-ratio: 5 / 3; }
   .banner-content-lift { margin-top: 30px; border-radius: 14px 14px 0 0; }
 

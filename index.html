@@ -41,7 +41,7 @@
     "addressLocality": "Geltendorf",
     "addressCountry": "DE"
   },
-  "areaServed": ["Augsburg", "München", "Ammersee"]
+  "areaServed": ["Augsburg", "München", "Ammersee", "Landsberg am Lech", "Fürstenfeldbruck"]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -864,7 +864,44 @@ footer { border-top: 1px solid var(--black-3); padding: 40px clamp(16px, 5vw, 60
   .gig-over .gb-info { font-size:12px; line-height:1.35; margin:0; }
 }
 @media (max-width:360px) { .gb-mon { display:none; } }
+.hero-title .hero-kw { display:block; margin-top:12px; font-family:'Space Grotesk',sans-serif; font-size:clamp(14px,1.6vw,19px); line-height:1.4; letter-spacing:0.5px; font-weight:700; color:#fff; }
+.booking-info { background:var(--black-2); }
+.booking-info-inner { max-width:760px; margin:0 auto; }
+.booking-info p { color:var(--gray-light); line-height:1.65; margin:16px 0; }
+.booking-info details { border-bottom:1px solid var(--border); padding:14px 0; }
+.booking-info summary { cursor:pointer; font-weight:700; color:#fff; }
+.booking-info details p { margin:10px 0 0; }
+.booking-info a { color:var(--orange); font-weight:700; }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicEvent",
+  "name": "Funkzahn live beim Schwabinger Weihnachtsmarkt",
+  "startDate": "2026-12-22T18:00:00+01:00",
+  "endDate": "2026-12-22T19:30:00+01:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+    "@type": "Place",
+    "name": "Schwabinger Weihnachtsmarkt",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "München",
+      "addressCountry": "DE"
+    }
+  },
+  "performer": {
+    "@type": "MusicGroup",
+    "name": "Funkzahn",
+    "url": "https://funkzahn.com/"
+  },
+  "image": [
+    "https://funkzahn.com/galerie-band.jpg"
+  ],
+  "description": "Die Funk- und Soul-Live-Band Funkzahn spielt beim Schwabinger Weihnachtsmarkt in München."
+}
+</script>
 </head>
 <body>
 <a href="#main" class="skip-link">Zum Inhalt springen</a>
@@ -915,7 +952,7 @@ footer { border-top: 1px solid var(--black-3); padding: 40px clamp(16px, 5vw, 60
 <section class="hero">
   <div class="hero-content">
     <div class="hero-eyebrow">Funk · Soul · R&B · Latin · Reggae</div>
-    <h1 class="hero-title">MAKE IT<br><span>FUNKY!</span></h1>
+    <h1 class="hero-title">MAKE IT<br><span>FUNKY!</span> <small class="hero-kw">Funk &amp; Soul Live-Band aus Augsburg &amp; München</small></h1>
     <p class="hero-sub">Die Band mit Biss. Acht Musiker und ein Tech-Spezialist, zweistimmiger Bläsersatz, zwei Lead Vocals – immer mit Horns und fettem Bass. Live zwischen München, Augsburg und Ammersee.</p>
     <div class="hero-buttons">
       <button class="btn-primary" onclick="scrollToId('kontakt')">Jetzt buchen</button>
@@ -1176,6 +1213,20 @@ footer { border-top: 1px solid var(--black-3); padding: 40px clamp(16px, 5vw, 60
   <h3>FOLLOW THE FUNK!</h3>
   <p>Verpasse keine Neuigkeit – kein Gig, keine Überraschung. Melde dich für den Funkzahn-Newsletter an.</p>
   <a class="newsletter-btn" href="newsletter.html">Zum Newsletter →</a>
+</section>
+
+<!-- ═══════ BAND BUCHEN ═══════ -->
+<section class="section booking-info" id="band-buchen">
+  <div class="booking-info-inner">
+    <h2 class="section-title">LIVE-BAND BUCHEN</h2>
+    <p>Funkzahn ist eure Funk- und Soul-Band für Hochzeit, Firmenfeier und Stadtfest im Raum Augsburg, München und Ammersee. Von James Brown und Tower of Power bis Prince und Bruno Mars: handgemachte Tanzmusik mit Bläsersatz und zwei Lead Vocals.</p>
+    <details><summary>Wo spielt Funkzahn?</summary><p>Im Raum Augsburg, München, Ammersee, Landsberg am Lech, Fürstenfeldbruck und Umgebung.</p></details>
+    <details><summary>Für welche Anlässe kann man die Band buchen?</summary><p>Für Hochzeiten, Firmenfeiern, Stadtfeste, Geburtstage und andere Veranstaltungen.</p></details>
+    <details><summary>Wie groß ist die Besetzung?</summary><p>Live spielen acht Musiker:innen, dazu kommt ein Techniker. Die Besetzung ist skalierbar, von kompakt bis zur vollen Bläser-Formation.</p></details>
+    <details><summary>Wie viel Platz und Strom braucht die Band?</summary><p>Bühnenmaße, Strombedarf und technischer Rider richten sich nach Location und Besetzungsgröße. Ihr bekommt die Details nach eurer Buchungsanfrage.</p></details>
+    <details><summary>Was kostet eine Buchung?</summary><p>Die Gage richtet sich nach Besetzungsgröße, Entfernung und Dauer des Einsatzes. Wir erstellen euch gerne ein individuelles Angebot.</p></details>
+    <p><a href="#kontakt">Jetzt Booking anfragen →</a> · <a href="epk.html">Presskit ansehen</a></p>
+  </div>
 </section>
 
 <!-- ═══════ KONTAKT ═══════ -->

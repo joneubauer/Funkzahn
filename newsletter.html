@@ -57,6 +57,12 @@ footer { border-top:1px solid #1f1f1f; padding:36px clamp(16px,5vw,60px); backgr
 @media (max-width:480px) { .nav-logo img.nav-wordmark { height:24px; } .nav-back { padding:8px 10px; font-size:11px; letter-spacing:1px; } }
 @media (max-width:360px) { .nav-logo { gap:6px; } .nav-logo img { height:34px; } .nav-logo img.nav-wordmark { height:19px; } .nav-back { padding:7px 8px; font-size:10px; letter-spacing:0; } }
 .footer-copy img.footer-wordmark { height:16px; width:auto; vertical-align:-2px; margin:0 3px; }
+.footer-copy { color:#999; }
+.footer-links a { display:inline-flex; align-items:center; min-height:44px; }
+.footer-links { row-gap:0; }
+.uc-note { display:flex; flex-direction:column; gap:6px; max-width:560px; margin:0 auto 20px; padding:14px 18px; text-align:center; background:#0d0705; color:#fff; border:3px solid transparent; border-image:repeating-linear-gradient(45deg,#ffc400 0 12px,#111 12px 24px) 6; font-size:15px; line-height:1.5; }
+.uc-note strong { color:#ffc400; letter-spacing:2px; text-transform:uppercase; }
+.uc-off { border:0; padding:0; margin:0; min-width:0; opacity:0.35; }
 </style>
 </head>
 <body>
@@ -76,7 +82,8 @@ footer { border-top:1px solid #1f1f1f; padding:36px clamp(16px,5vw,60px); backgr
 <p>Verpasse keine Neuigkeit von Funkzahn – kein Konzert, keine Überraschung, keinen neuen Mitschnitt. Trag dich hier ein und wir halten dich auf dem Laufenden.</p>
 
 <div class="info-card" style="border-left-color:var(--orange);">
-  <form id="nlForm" onsubmit="return submitNL(event)">
+  <div class="uc-note" role="status"><strong>🚧 Under Construction</strong><span>Die Newsletter-Anmeldung funktioniert noch nicht. Wir arbeiten daran – schau bald wieder vorbei!</span></div>
+  <fieldset class="uc-off" disabled aria-label="Anmeldung noch nicht möglich">
     <div style="display:flex; flex-direction:column; gap:14px;">
       <div>
         <label style="display:block; font-size:13px; color:var(--gray-light); margin-bottom:6px; font-weight:600;">Vorname</label>
@@ -96,7 +103,7 @@ footer { border-top:1px solid #1f1f1f; padding:36px clamp(16px,5vw,60px); backgr
         <span style="font-size:18px;" aria-hidden="true">🛡️</span>
       </div>
       <div>
-        <label for="nl-captcha-a" style="display:block; font-size:13px; color:var(--gray-light); margin-bottom:6px; font-weight:600;">Sicherheitscheck: Wie viel ist <span id="nl-captcha-q">…</span>? *</label>
+        <label for="nl-captcha-a" style="display:block; font-size:13px; color:var(--gray-light); margin-bottom:6px; font-weight:600;">Sicherheitscheck: Wie viel ist <span id="nl-captcha-q">2 + 3</span>? *</label>
         <input type="text" inputmode="numeric" autocomplete="off" id="nl-captcha-a" required placeholder="Antwort" style="width:140px; background:var(--black); border:1px solid var(--border); color:#fff; padding:13px 15px; font-size:14px; font-family:inherit; outline:none; border-radius:4px;">
       </div>
       <!-- Honeypot: für echte Nutzer unsichtbar, Bots füllen es oft trotzdem aus -->
@@ -106,52 +113,8 @@ footer { border-top:1px solid #1f1f1f; padding:36px clamp(16px,5vw,60px); backgr
       </div>
       <button type="submit" style="background:var(--orange); color:#000; border:none; padding:14px 28px; font-weight:700; font-size:13px; letter-spacing:2px; text-transform:uppercase; cursor:pointer; font-family:inherit; border-radius:4px; width:fit-content;">Anmelden →</button>
     </div>
-  </form>
-  <div id="nlSuccess" style="display:none; text-align:center; padding:20px;">
-    <div style="font-size:48px;">🎷</div>
-    <h3 style="color:var(--orange); margin:12px 0 6px;">Fast geschafft!</h3>
-    <p style="color:var(--gray-light);">Bitte bestätige noch die E-Mail, die wir dir gerade geschickt haben. Dann bist du dabei!</p>
-  </div>
+  </fieldset>
 </div>
-
-<p style="font-size:13px; color:#666;">Hinweis: Diese Anmeldung ist mit dem Newsletter-Dienst der Band verknüpft. Nach dem Absenden erhältst du eine Bestätigungs-E-Mail (Double-Opt-In).</p>
-
-<script>
-var nlA = Math.floor(Math.random() * 6) + 2; // 2-7
-var nlB = Math.floor(Math.random() * 6) + 2; // 2-7
-document.getElementById('nl-captcha-q').textContent = nlA + ' + ' + nlB;
-
-function submitNL(e) {
-  e.preventDefault();
-  var email = document.getElementById('nl-email').value;
-  var consent = document.getElementById('nl-consent').checked;
-  var isRobotChecked = document.getElementById('nl-robot').checked;
-  var captchaAnswer = parseInt(document.getElementById('nl-captcha-a').value, 10);
-  var honeypot = document.getElementById('nl-website').value;
-
-  // Honeypot ausgefüllt → vermutlich ein Bot. Kein Fehler anzeigen, einfach nichts weiter tun.
-  if (honeypot) {
-    document.getElementById('nlForm').style.display = 'none';
-    document.getElementById('nlSuccess').style.display = 'block';
-    return false;
-  }
-  if (!email || !email.includes('@') || !consent) {
-    alert('Bitte E-Mail eingeben und der Datenschutzerklärung zustimmen.');
-    return false;
-  }
-  if (!isRobotChecked) {
-    alert('Bitte bestätige, dass du kein Roboter bist.');
-    return false;
-  }
-  if (captchaAnswer !== (nlA + nlB)) {
-    alert('Die Antwort auf die Sicherheitsfrage ist leider falsch. Bitte versuch es erneut.');
-    return false;
-  }
-  document.getElementById('nlForm').style.display = 'none';
-  document.getElementById('nlSuccess').style.display = 'block';
-  return false;
-}
-</script>
 
 </main>
 <footer>

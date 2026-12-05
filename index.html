@@ -913,6 +913,11 @@ footer { border-top: 1px solid var(--black-3); padding: 40px clamp(16px, 5vw, 60
   .hero .hero-buttons { margin-top:16px; gap:10px; }
   .hero .hero-buttons button { min-height:48px; padding-top:12px; padding-bottom:12px; }
 }
+.live-more { flex-basis:100%; }
+.live-more summary { display:inline-flex; align-items:center; min-height:44px; margin:6px 0; padding:0 18px; border:1px solid var(--orange); border-radius:8px; color:var(--orange); font-weight:700; font-size:14px; cursor:pointer; list-style:none; }
+.live-more summary::-webkit-details-marker { display:none; }
+.live-more .more-close, .live-more[open] .more-open { display:none; }
+.live-more[open] .more-close { display:inline; }
 </style>
 <script type="application/ld+json">
 {
@@ -1427,15 +1432,15 @@ const songs = [
 
 // ═══════ LIVE LOCATIONS ═══════
 const locations = [
-  { n: 'Marienplatz München', e: 'Stadtgründungsfest' },
+  { n: 'Marienplatz München', e: 'Stadtgründungsfest', top: true },
   { n: 'Rathausplatz Gersthofen', e: 'BRK-Event' },
-  { n: 'Allgäu Skyline Park', e: 'bei Bad Wörishofen' },
-  { n: 'Riegele Honky Tonk', e: 'Augsburg' },
-  { n: 'Christopher Street Day', e: 'Landsberg am Lech' },
+  { n: 'Allgäu Skyline Park', e: 'bei Bad Wörishofen', top: true },
+  { n: 'Riegele Honky Tonk', e: 'Augsburg', top: true },
+  { n: 'Christopher Street Day', e: 'Landsberg am Lech', top: true },
   { n: 'Festival „Kunst geht Baden"', e: 'am Ammersee' },
   { n: 'Nightgroove Landsberg', e: 'Landsberg am Lech' },
   { n: 'Nightgroove Wertheim', e: 'Wertheim' },
-  { n: 'Buchheim-Museum', e: 'Bernried am Starnberger See' },
+  { n: 'Buchheim-Museum', e: 'Bernried am Starnberger See', top: true },
   { n: 'Nachtmarkt Herrsching', e: 'am Ammersee' },
   { n: 'Nachtmarkt Bad Wiessee', e: 'am Tegernsee' },
   { n: 'Musiknacht Dießen', e: 'am Ammersee' },
@@ -1509,8 +1514,11 @@ function renderSongs() {
 }
 
 function renderLocations() {
-  document.getElementById('liveLocations').innerHTML = locations.map(l => `
-    <div class="live-loc"><strong>${l.n}</strong>${l.e ? `<span>${l.e}</span>` : ''}</div>`).join('');
+  // Highlights (top: true) sind sofort sichtbar, der Rest ist aufklappbar
+  const chip = l => `<div class="live-loc"><strong>${l.n}</strong>${l.e ? `<span>${l.e}</span>` : ''}</div>`;
+  const top = locations.filter(l => l.top), rest = locations.filter(l => !l.top);
+  document.getElementById('liveLocations').innerHTML = top.map(chip).join('') +
+    (rest.length ? `<details class="live-more"><summary><span class="more-open">+ ${rest.length} weitere Auftrittsorte</span><span class="more-close">− Weniger anzeigen</span></summary><div class="live-locations">${rest.map(chip).join('')}</div></details>` : '');
 }
 
 function renderGallery() {

@@ -2230,7 +2230,7 @@ function submitForm(e) {
     `Datum: ${dateStr}\n` +
     `Budgetrahmen: ${budgetStr}\n\n` +
     `Nachricht:\n${msg.value}`;
-  const mailtoLink = `mailto:info@funkzahn.de?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const mailtoLink = `mailto:booking@funkzahn.de?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   window.location.href = mailtoLink;
   showToast('Euer E-Mail-Programm öffnet sich – bitte Anfrage dort absenden 🎷');

@@ -96,7 +96,7 @@ footer { border-top:1px solid #1f1f1f; padding:36px clamp(16px,5vw,60px); backgr
 </style>
 <img class="nl-foto" src="galerie-band.jpg" width="1600" height="1200" alt="Die Band Funkzahn nach einem Auftritt">
 <div id="nl-gate" class="info-card" style="border-left-color:var(--orange);">
-  <p>Das Anmeldeformular kommt von unserem Versanddienst ActiveCampaign (USA) und ist mit Google reCAPTCHA vor Spam geschützt. Beides laden wir erst, wenn du auf den Button klickst. Dabei werden Daten wie deine IP-Adresse an ActiveCampaign und Google übertragen, Google kann Cookies setzen.</p>
+  <p>Das Anmeldeformular kommt von unserem Versanddienst ActiveCampaign (USA). Wir laden es erst, wenn du auf den Button klickst. Dabei werden Daten wie deine IP-Adresse an ActiveCampaign übertragen.</p>
   <p>Im Newsletter werten wir aus, ob unsere E-Mails geöffnet und welche Links angeklickt werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
   <button type="button" id="nl-load" style="background:var(--orange); color:#000; border:none; padding:14px 28px; font-weight:700; font-size:13px; letter-spacing:2px; text-transform:uppercase; cursor:pointer; font-family:inherit; border-radius:4px;">Einverstanden – Formular laden</button>
   <p id="nl-error" role="alert" hidden>Das Formular konnte nicht geladen werden. Schreib uns an <a href="mailto:info@funkzahn.de">info@funkzahn.de</a>.</p>
@@ -107,11 +107,6 @@ document.getElementById('nl-load').addEventListener('click', function () {
   var button = this;
   button.disabled = true;
   document.getElementById('nl-error').hidden = true;
-  // reCAPTCHA in der dunklen Ansicht: Attribut setzen, sobald das Formular eingefuegt ist und bevor Google es zeichnet
-  new MutationObserver(function (changes, observer) {
-    var captcha = document.querySelector('#nl-form .g-recaptcha');
-    if (captcha) { captcha.setAttribute('data-theme', 'dark'); observer.disconnect(); }
-  }).observe(document.getElementById('nl-form'), { childList: true, subtree: true });
   var s = document.createElement('script');
   s.src = 'https://antropov.activehosted.com/f/embed.php?id=53';
   s.charset = 'utf-8';

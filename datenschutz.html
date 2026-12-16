@@ -57,6 +57,14 @@ footer { border-top:1px solid #1f1f1f; padding:36px clamp(16px,5vw,60px); backgr
 @media (max-width:480px) { .nav-logo img.nav-wordmark { height:24px; } .nav-back { padding:8px 10px; font-size:11px; letter-spacing:1px; } }
 @media (max-width:360px) { .nav-logo { gap:6px; } .nav-logo img { height:34px; } .nav-logo img.nav-wordmark { height:19px; } .nav-back { padding:7px 8px; font-size:10px; letter-spacing:0; } }
 </style>
+<style id="fz-footer-css">
+footer.fz-footer { border-top:1px solid #1f1f1f; padding:36px 10px; background:#0a0a0a; text-align:center; font-family:'Space Grotesk',sans-serif; line-height:1.6; }
+.fz-footer .footer-links { display:flex; flex-wrap:nowrap; justify-content:center; gap:clamp(8px,3.4vw,24px); margin:0 0 16px; }
+.fz-footer .footer-links a { display:inline-flex; align-items:center; min-height:44px; white-space:nowrap; color:#aaa; font-size:clamp(11px,3.3vw,13px); }
+.fz-footer .footer-links a:hover { color:#ff6b00; }
+.fz-footer .footer-copy { width:auto; margin:0; padding:0; border:0; white-space:nowrap; text-align:center; color:#999; font-size:clamp(8px,2.7vw,13px); }
+.fz-footer .footer-copy img.footer-wordmark { display:inline; height:1.25em; width:auto; vertical-align:-0.17em; margin:0 2px; }
+</style>
 </head>
 <body>
 <nav class="nav">
@@ -224,15 +232,15 @@ footer { border-top:1px solid #1f1f1f; padding:36px clamp(16px,5vw,60px); backgr
 <p style="margin-top:30px; font-size:13px; color:#666;">Diese Datenschutzerklärung wurde durch den Datenschutzerklärungs-Generator der DGD Deutsche Gesellschaft für Datenschutz GmbH, die als Externer Datenschutzbeauftragter Landshut tätig ist, in Kooperation mit dem Anwalt für IT- und Datenschutzrecht Christian Solmecke erstellt.</p>
 
 </main>
-<footer>
+<footer class="fz-footer">
   <div class="footer-links">
     <a href="newsletter.html">Newsletter</a>
-      <a href="epk.html">EPK</a>
+    <a href="epk.html">EPK</a>
     <a href="impressum.html">Impressum</a>
     <a href="datenschutz.html">Datenschutz</a>
     <a href="index.html">Startseite</a>
   </div>
-  <div class="footer-copy">Copyright © <span>Funkzahn</span> 2026 · Funk · Soul · R&B · Latin & Reggae 🎷</div>
+  <div class="footer-copy">Copyright © <img class="footer-wordmark" src="fz-schriftzug.png" alt="Funkzahn"> 2026 · Funk · Soul · R&B · Latin & Reggae 🎷</div>
 </footer>
 </body>
 </html>

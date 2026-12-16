@@ -81,39 +81,69 @@ footer { border-top:1px solid #1f1f1f; padding:36px clamp(16px,5vw,60px); backgr
 <!-- FUNKZAHN Newsletter-Anmeldung (ActiveCampaign Formular 53, Liste "Funkzahn") -->
 <style>
 .nl-foto { display:block; width:100%; height:auto; border-radius:8px; margin:0 0 20px; }
-/* Formular von ActiveCampaign im Stil der Website; Bild und Farben aus ActiveCampaign werden ueberschrieben */
-#nl-form#nl-form#nl-form form._form { background:#161616 !important; color:#ccc !important; border:1px solid #2a2a2a !important; border-top:4px solid #FF6B00 !important; border-radius:8px !important; max-width:100% !important; width:100% !important; box-sizing:border-box; margin:0 !important; padding:18px !important; font-family:'Space Grotesk',sans-serif !important; }
-#nl-form#nl-form#nl-form ._form-image, #nl-form#nl-form#nl-form ._form_element:has(._form-image) { display:none !important; }
-#nl-form#nl-form#nl-form ._form_element:has(> ._form-title):has(+ ._form_element > ._form-title) { display:none !important; }
-#nl-form#nl-form#nl-form ._x59028420, #nl-form#nl-form#nl-form ._x73638325, #nl-form#nl-form#nl-form ._x50162517 { display:none !important; }
-#nl-form#nl-form#nl-form ._x05636685, #nl-form#nl-form#nl-form ._x05636685 ._form-title { margin-top:0 !important; padding-top:0 !important; }
-#nl-form#nl-form#nl-form ._form-title { color:#fff !important; font-family:'Space Grotesk',sans-serif !important; font-size:16px !important; font-weight:600 !important; line-height:1.5 !important; letter-spacing:0 !important; margin:0 0 6px !important; }
-#nl-form#nl-form#nl-form p, #nl-form#nl-form#nl-form ._html-code, #nl-form#nl-form#nl-form ._form-thank-you, #nl-form#nl-form#nl-form label { color:#bbb !important; font-family:'Space Grotesk',sans-serif !important; font-size:13px !important; line-height:1.6 !important; letter-spacing:0 !important; }
-#nl-form#nl-form#nl-form ._form-thank-you { color:#fff !important; font-size:15px !important; }
-#nl-form#nl-form#nl-form a { color:#FF6B00 !important; text-decoration:underline; overflow-wrap:anywhere; }
-#nl-form#nl-form#nl-form input[type=text], #nl-form#nl-form#nl-form input[type=email] { background:#0D0D0D !important; color:#fff !important; border:1px solid #444 !important; border-radius:4px !important; padding:13px 15px !important; font-size:16px !important; height:auto !important; width:100% !important; box-sizing:border-box; }
-#nl-form#nl-form#nl-form ._submit { width:100% !important; background:#FF6B00 !important; color:#000 !important; border:0 !important; border-radius:4px !important; padding:14px !important; font-family:'Space Grotesk',sans-serif !important; font-weight:700 !important; font-size:13px !important; letter-spacing:2px !important; text-transform:uppercase; cursor:pointer; }
+.nl-box { background:#161616; border:1px solid #2a2a2a; border-top:4px solid #FF6B00; border-radius:8px; padding:18px; }
+.nl-box h2 { font-size:16px; font-weight:600; line-height:1.5; color:#fff; margin:0 0 14px; }
+.nl-box input { display:block; width:100%; box-sizing:border-box; margin:0 0 12px; background:#0D0D0D; color:#fff; border:1px solid #444; border-radius:4px; padding:13px 15px; font:16px 'Space Grotesk',sans-serif; }
+.nl-box input:focus { border-color:#FF6B00; outline:none; }
+.nl-box button { width:100%; background:#FF6B00; color:#000; border:0; border-radius:4px; padding:14px; font:700 13px 'Space Grotesk',sans-serif; letter-spacing:2px; text-transform:uppercase; cursor:pointer; }
+.nl-box button:disabled { opacity:.5; cursor:default; }
+.nl-box .nl-klein { font-size:12px; line-height:1.6; color:#999; margin:12px 0 0; }
+.nl-box .nl-klein a, .nl-box .nl-status a { color:#FF6B00; }
+.nl-box .nl-status { font-size:15px; line-height:1.6; color:#fff; margin:12px 0 0; }
 </style>
 <img class="nl-foto" src="galerie-band.jpg" width="1600" height="1200" alt="Die Band Funkzahn nach einem Auftritt">
-<div id="nl-gate" class="info-card" style="border-left-color:var(--orange);">
-  <p>Das Anmeldeformular kommt von unserem Versanddienst ActiveCampaign (USA). Wir laden es erst, wenn du auf den Button klickst. Dabei werden Daten wie deine IP-Adresse an ActiveCampaign übertragen.</p>
-  <p>Im Newsletter werten wir aus, ob unsere E-Mails geöffnet und welche Links angeklickt werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-  <button type="button" id="nl-load" style="background:var(--orange); color:#000; border:none; padding:14px 28px; font-weight:700; font-size:13px; letter-spacing:2px; text-transform:uppercase; cursor:pointer; font-family:inherit; border-radius:4px;">Einverstanden – Formular laden</button>
-  <p id="nl-error" role="alert" hidden>Das Formular konnte nicht geladen werden. Schreib uns an <a href="mailto:info@funkzahn.de">info@funkzahn.de</a>.</p>
+<div class="nl-box">
+  <form id="nl-form" method="post" action="https://antropov.activehosted.com/proc.php">
+    <h2>Trag dich mit deiner E-Mail-Adresse ein, wenn du über unsere Konzerte informiert werden willst.</h2>
+    <input type="hidden" name="u" value="6B22D764B9328">
+    <input type="hidden" name="f" value="53">
+    <input type="hidden" name="s" value="">
+    <input type="hidden" name="c" value="0">
+    <input type="hidden" name="m" value="0">
+    <input type="hidden" name="act" value="sub">
+    <input type="hidden" name="v" value="2">
+    <input type="hidden" name="or" value="895c3d6f-58cb-47e6-9347-2a99e4494a08">
+    <input type="hidden" name="field[4]" value="">
+    <input type="text" name="fullname" placeholder="Dein Vorname (freiwillig)" aria-label="Vorname" autocomplete="given-name">
+    <input type="email" name="email" placeholder="Deine E-Mail-Adresse" aria-label="E-Mail-Adresse" autocomplete="email" required>
+    <button type="submit">Absenden</button>
+    <p class="nl-klein">Du bekommst zuerst eine E-Mail mit Bestätigungslink (Double-Opt-in). Den Versand übernimmt ActiveCampaign (USA); erst beim Absenden werden deine Angaben und deine IP-Adresse dorthin übertragen. Wir werten aus, ob unsere E-Mails geöffnet und welche Links angeklickt werden. Du kannst dich jederzeit abmelden. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+  </form>
+  <p class="nl-status" id="nl-status" role="status" hidden></p>
 </div>
-<div id="nl-form"><div class="_form_53"></div></div>
 <script>
-document.getElementById('nl-load').addEventListener('click', function () {
-  var button = this;
-  button.disabled = true;
-  document.getElementById('nl-error').hidden = true;
-  var s = document.createElement('script');
-  s.src = 'https://antropov.activehosted.com/f/embed.php?id=53';
-  s.charset = 'utf-8';
-  s.onload = function () { document.getElementById('nl-gate').hidden = true; };
-  s.onerror = function () { s.remove(); button.disabled = false; document.getElementById('nl-error').hidden = false; };
-  document.body.appendChild(s);
-});
+(function () {
+  var form = document.getElementById('nl-form'), status = document.getElementById('nl-status');
+  var button = form.querySelector('button'), script, timer;
+  function text(html) {
+    return new DOMParser().parseFromString(String(html || '').replace(/<br\s*\/?>/gi, ' '), 'text/html').body.textContent.trim();
+  }
+  function show(message, done) {
+    clearTimeout(timer);
+    status.textContent = message;
+    status.hidden = false;
+    form.hidden = !!done;
+    button.disabled = false;
+  }
+  function fail() { show('Das hat leider nicht geklappt. Schreib uns an info@funkzahn.de.'); }
+  // Antworten von ActiveCampaign
+  window._show_thank_you = function (id, message) { show(text(message) || 'Danke! Bitte bestätige deine Anmeldung per E-Mail.', true); };
+  window._show_error = function (id, message) { show(text(message) || 'Das hat leider nicht geklappt.'); };
+  window._show_field_error = function (id, field, message) { show(text(message)); };
+  window._show_unsubscribe = window._show_thank_you;
+  window._show_pc_confirmation = function (id, header, detail) { show(text(header + ' ' + detail), true); };
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    button.disabled = true;
+    status.hidden = true;
+    if (script) script.remove();
+    script = document.createElement('script');
+    script.src = form.action + '?' + new URLSearchParams(new FormData(form)) + '&jsonp=true';
+    script.onerror = fail;
+    timer = setTimeout(fail, 15000);
+    document.body.appendChild(script);
+  });
+})();
 </script>
 
 </main>

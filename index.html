@@ -903,9 +903,6 @@ footer { border-top: 1px solid var(--black-3); padding: 40px clamp(16px, 5vw, 60
 }
 .nav-logo img.nav-icon { height:46px; width:auto; }
 @media (max-width:480px) { .nav-logo { gap:8px; } .nav-logo img.nav-icon { height:42px; } }
-.uc-note { display:flex; flex-direction:column; gap:6px; max-width:560px; margin:0 auto 20px; padding:14px 18px; text-align:center; background:#0d0705; color:#fff; border:3px solid transparent; border-image:repeating-linear-gradient(45deg,#ffc400 0 12px,#111 12px 24px) 6; font-size:15px; line-height:1.5; }
-.uc-note strong { color:#ffc400; letter-spacing:2px; text-transform:uppercase; }
-.uc-off { border:0; padding:0; margin:0; min-width:0; opacity:0.35; }
 /* ─── Einstieg am Handy: Motiv frei unter der Gig-Leiste ─── */
 @media (max-width:768px) and (orientation:portrait) {
   .hero { align-items:flex-start; padding-top:calc(72px + var(--gigbar-h) + 86px); padding-bottom:28px; background-color:#2a0502; background-repeat:no-repeat; background-size:cover, auto 620px; background-position:center, center 31px; }
@@ -1288,7 +1285,6 @@ footer { border-top: 1px solid var(--black-3); padding: 40px clamp(16px, 5vw, 60
 
 <!-- ═══════ NEWSLETTER ═══════ -->
 <section class="newsletter-strip">
-  <div class="uc-note" role="status"><strong>🚧 Under Construction</strong><span>Die Newsletter-Anmeldung funktioniert noch nicht. Wir arbeiten daran – schau bald wieder vorbei!</span></div>
   <h3>FOLLOW THE FUNK!</h3>
   <p>Verpasse keine Neuigkeit – kein Gig, keine Überraschung. Melde dich für den Funkzahn-Newsletter an.</p>
   <a class="newsletter-btn" href="newsletter.html">Zum Newsletter →</a>
@@ -2530,5 +2526,53 @@ renderBand(); renderSongs(); renderLocations(); renderGallery(); renderBeatGrid(
   }, { passive: true });
 })();
 </script>
+<!-- FUNKZAHN Newsletter-Pop-up START (nur Link, laedt nichts von Dritten) -->
+<style>
+#fz-popup { position:fixed; inset:0; z-index:9000; display:flex; align-items:center; justify-content:center; padding:12px; background:rgba(0,0,0,.75); }
+#fz-popup[hidden] { display:none; }
+#fz-popup .fz-box { position:relative; width:100%; max-width:440px; max-height:calc(100vh - 24px); overflow-y:auto; box-sizing:border-box; background:#161616; border:1px solid #2a2a2a; border-top:4px solid #FF6B00; border-radius:8px; padding:28px 20px 20px; font-family:'Space Grotesk',sans-serif; color:#fff; }
+#fz-popup .fz-close { position:absolute; top:8px; right:8px; width:36px; height:36px; background:none; border:0; color:#bbb; font-size:26px; line-height:1; cursor:pointer; }
+#fz-popup .fz-close:hover { color:#FF6B00; }
+#fz-popup .fz-kicker { color:#FF6B00; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; }
+#fz-popup .fz-title { font-family:'Bebas Neue',sans-serif; font-size:38px; line-height:1.05; margin:6px 0 8px; }
+#fz-popup .fz-text { margin:0 0 6px; font-size:14px; line-height:1.5; color:#ccc; }
+#fz-popup .fz-btn { display:block; margin-top:16px; background:#FF6B00; color:#000; border-radius:4px; padding:14px; text-align:center; text-decoration:none; font-weight:700; font-size:13px; letter-spacing:2px; text-transform:uppercase; }
+</style>
+<div id="fz-popup" hidden role="dialog" aria-modal="true" aria-label="Newsletter-Anmeldung">
+  <div class="fz-box">
+    <button type="button" class="fz-close" aria-label="Schließen">&times;</button>
+    <div class="fz-kicker">Follow the Funk</div>
+    <div class="fz-title">Kein Konzert mehr verpassen</div>
+    <p class="fz-text">Trag dich ein und wir sagen dir, wann wir spielen.</p>
+    <a class="fz-btn" href="newsletter.html">Zum Newsletter →</a>
+  </div>
+</div>
+<script>
+(function () {
+  var WARTEN = 6000;   // Millisekunden bis zum Erscheinen
+  var PAUSE_TAGE = 30; // so lange kommt es danach nicht wieder
+  var KEY = 'fzPopupGesehen';
+  var popup = document.getElementById('fz-popup');
+  var test = /[?&]popup/.test(location.search); // zum Ansehen: ?popup an die Adresse haengen
+
+  function gesehen() {
+    try { return Date.now() - Number(localStorage.getItem(KEY) || 0) < PAUSE_TAGE * 864e5; }
+    catch (e) { return false; }
+  }
+  function oeffnen() {
+    popup.hidden = false;
+    try { localStorage.setItem(KEY, Date.now()); } catch (e) {}
+  }
+  function schliessen() { popup.hidden = true; }
+
+  popup.querySelector('.fz-close').addEventListener('click', schliessen);
+  popup.addEventListener('click', function (e) { if (e.target === popup) schliessen(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') schliessen(); });
+
+  if (test) oeffnen();
+  else if (!gesehen()) setTimeout(oeffnen, WARTEN);
+})();
+</script>
+<!-- FUNKZAHN Newsletter-Pop-up ENDE -->
 </body>
 </html>

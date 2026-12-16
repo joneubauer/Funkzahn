@@ -60,9 +60,6 @@ footer { border-top:1px solid #1f1f1f; padding:36px clamp(16px,5vw,60px); backgr
 .footer-copy { color:#999; }
 .footer-links a { display:inline-flex; align-items:center; min-height:44px; }
 .footer-links { row-gap:0; }
-.uc-note { display:flex; flex-direction:column; gap:6px; max-width:560px; margin:0 auto 20px; padding:14px 18px; text-align:center; background:#0d0705; color:#fff; border:3px solid transparent; border-image:repeating-linear-gradient(45deg,#ffc400 0 12px,#111 12px 24px) 6; font-size:15px; line-height:1.5; }
-.uc-note strong { color:#ffc400; letter-spacing:2px; text-transform:uppercase; }
-.uc-off { border:0; padding:0; margin:0; min-width:0; opacity:0.35; }
 </style>
 </head>
 <body>
@@ -81,40 +78,28 @@ footer { border-top:1px solid #1f1f1f; padding:36px clamp(16px,5vw,60px); backgr
 
 <p>Verpasse keine Neuigkeit von Funkzahn – kein Konzert, keine Überraschung, keinen neuen Mitschnitt. Trag dich hier ein und wir halten dich auf dem Laufenden.</p>
 
-<div class="info-card" style="border-left-color:var(--orange);">
-  <div class="uc-note" role="status"><strong>🚧 Under Construction</strong><span>Die Newsletter-Anmeldung funktioniert noch nicht. Wir arbeiten daran – schau bald wieder vorbei!</span></div>
-  <fieldset class="uc-off" disabled aria-label="Anmeldung noch nicht möglich">
-    <div style="display:flex; flex-direction:column; gap:14px;">
-      <div>
-        <label style="display:block; font-size:13px; color:var(--gray-light); margin-bottom:6px; font-weight:600;">Vorname</label>
-        <input type="text" id="nl-first" placeholder="Dein Vorname" style="width:100%; background:var(--black); border:1px solid var(--border); color:#fff; padding:13px 15px; font-size:14px; font-family:inherit; outline:none; border-radius:4px;">
-      </div>
-      <div>
-        <label style="display:block; font-size:13px; color:var(--gray-light); margin-bottom:6px; font-weight:600;">E-Mail-Adresse *</label>
-        <input type="email" id="nl-email" required placeholder="deine@email.de" style="width:100%; background:var(--black); border:1px solid var(--border); color:#fff; padding:13px 15px; font-size:14px; font-family:inherit; outline:none; border-radius:4px;">
-      </div>
-      <label style="display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--gray); cursor:pointer;">
-        <input type="checkbox" id="nl-consent" required style="margin-top:3px; accent-color:var(--orange);">
-        <span>Ich möchte den Funkzahn-Newsletter erhalten und stimme der Verarbeitung meiner Daten gemäß <a href="datenschutz.html">Datenschutzerklärung</a> zu. Abmeldung jederzeit möglich.</span>
-      </label>
-      <div style="background:var(--black); border:1px solid var(--border); border-radius:4px; padding:14px 15px; display:flex; align-items:center; gap:12px;">
-        <input type="checkbox" id="nl-robot" required style="width:20px; height:20px; accent-color:var(--orange); cursor:pointer; flex-shrink:0;">
-        <label for="nl-robot" style="font-size:13px; color:var(--gray-light); cursor:pointer; flex:1;">Ich bin kein Roboter</label>
-        <span style="font-size:18px;" aria-hidden="true">🛡️</span>
-      </div>
-      <div>
-        <label for="nl-captcha-a" style="display:block; font-size:13px; color:var(--gray-light); margin-bottom:6px; font-weight:600;">Sicherheitscheck: Wie viel ist <span id="nl-captcha-q">2 + 3</span>? *</label>
-        <input type="text" inputmode="numeric" autocomplete="off" id="nl-captcha-a" required placeholder="Antwort" style="width:140px; background:var(--black); border:1px solid var(--border); color:#fff; padding:13px 15px; font-size:14px; font-family:inherit; outline:none; border-radius:4px;">
-      </div>
-      <!-- Honeypot: für echte Nutzer unsichtbar, Bots füllen es oft trotzdem aus -->
-      <div style="position:absolute; left:-9999px; top:-9999px;" aria-hidden="true">
-        <label for="nl-website">Website (bitte freilassen)</label>
-        <input type="text" id="nl-website" name="nl-website" tabindex="-1" autocomplete="off">
-      </div>
-      <button type="submit" style="background:var(--orange); color:#000; border:none; padding:14px 28px; font-weight:700; font-size:13px; letter-spacing:2px; text-transform:uppercase; cursor:pointer; font-family:inherit; border-radius:4px; width:fit-content;">Anmelden →</button>
-    </div>
-  </fieldset>
+<!-- FUNKZAHN Newsletter-Anmeldung (ActiveCampaign Formular 53, Liste "Funkzahn") -->
+<style>[id^="_form_"] p, [id^="_form_"] ._html-code p { color:#5F3823 !important; } [id^="_form_"] a { color:#5F3823 !important; text-decoration:underline; }</style>
+<div id="nl-gate" class="info-card" style="border-left-color:var(--orange);">
+  <p>Das Anmeldeformular kommt von unserem Versanddienst ActiveCampaign (USA) und ist mit Google reCAPTCHA vor Spam geschützt. Beides laden wir erst, wenn du auf den Button klickst. Dabei werden Daten wie deine IP-Adresse an ActiveCampaign und Google übertragen, Google kann Cookies setzen.</p>
+  <p>Im Newsletter werten wir aus, ob unsere E-Mails geöffnet und welche Links angeklickt werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+  <button type="button" id="nl-load" style="background:var(--orange); color:#000; border:none; padding:14px 28px; font-weight:700; font-size:13px; letter-spacing:2px; text-transform:uppercase; cursor:pointer; font-family:inherit; border-radius:4px;">Einverstanden – Formular laden</button>
+  <p id="nl-error" role="alert" hidden>Das Formular konnte nicht geladen werden. Schreib uns an <a href="mailto:info@funkzahn.de">info@funkzahn.de</a>.</p>
 </div>
+<div class="_form_53"></div>
+<script>
+document.getElementById('nl-load').addEventListener('click', function () {
+  var button = this;
+  button.disabled = true;
+  document.getElementById('nl-error').hidden = true;
+  var s = document.createElement('script');
+  s.src = 'https://antropov.activehosted.com/f/embed.php?id=53';
+  s.charset = 'utf-8';
+  s.onload = function () { document.getElementById('nl-gate').hidden = true; };
+  s.onerror = function () { s.remove(); button.disabled = false; document.getElementById('nl-error').hidden = false; };
+  document.body.appendChild(s);
+});
+</script>
 
 </main>
 <footer>

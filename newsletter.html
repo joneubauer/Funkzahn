@@ -79,14 +79,27 @@ footer { border-top:1px solid #1f1f1f; padding:36px clamp(16px,5vw,60px); backgr
 <p>Verpasse keine Neuigkeit von Funkzahn – kein Konzert, keine Überraschung, keinen neuen Mitschnitt. Trag dich hier ein und wir halten dich auf dem Laufenden.</p>
 
 <!-- FUNKZAHN Newsletter-Anmeldung (ActiveCampaign Formular 53, Liste "Funkzahn") -->
-<style>[id^="_form_"] p, [id^="_form_"] ._html-code p { color:#5F3823 !important; } [id^="_form_"] a { color:#5F3823 !important; text-decoration:underline; }</style>
+<style>
+.nl-foto { display:block; width:100%; height:auto; border-radius:8px; margin:0 0 20px; }
+/* Formular von ActiveCampaign im Stil der Website; Bild und Farben aus ActiveCampaign werden ueberschrieben */
+#nl-form#nl-form#nl-form form._form { background:#161616 !important; color:#ccc !important; border:1px solid #2a2a2a !important; border-top:4px solid #FF6B00 !important; border-radius:8px !important; max-width:100% !important; width:100% !important; box-sizing:border-box; margin:0 !important; padding:22px 18px !important; font-family:'Space Grotesk',sans-serif !important; }
+#nl-form#nl-form#nl-form ._form-image, #nl-form#nl-form#nl-form ._form_element:has(._form-image) { display:none !important; }
+#nl-form#nl-form#nl-form ._form_element:has(> ._form-title):has(+ ._form_element > ._form-title) { display:none !important; }
+#nl-form#nl-form#nl-form ._form-title { color:#fff !important; font-family:'Space Grotesk',sans-serif !important; font-size:16px !important; font-weight:600 !important; line-height:1.5 !important; letter-spacing:0 !important; margin:0 0 6px !important; }
+#nl-form#nl-form#nl-form p, #nl-form#nl-form#nl-form ._html-code, #nl-form#nl-form#nl-form ._form-thank-you, #nl-form#nl-form#nl-form label { color:#bbb !important; font-family:'Space Grotesk',sans-serif !important; font-size:13px !important; line-height:1.6 !important; letter-spacing:0 !important; }
+#nl-form#nl-form#nl-form ._form-thank-you { color:#fff !important; font-size:15px !important; }
+#nl-form#nl-form#nl-form a { color:#FF6B00 !important; text-decoration:underline; overflow-wrap:anywhere; }
+#nl-form#nl-form#nl-form input[type=text], #nl-form#nl-form#nl-form input[type=email] { background:#0D0D0D !important; color:#fff !important; border:1px solid #444 !important; border-radius:4px !important; padding:13px 15px !important; font-size:16px !important; height:auto !important; width:100% !important; box-sizing:border-box; }
+#nl-form#nl-form#nl-form ._submit { width:100% !important; background:#FF6B00 !important; color:#000 !important; border:0 !important; border-radius:4px !important; padding:14px !important; font-family:'Space Grotesk',sans-serif !important; font-weight:700 !important; font-size:13px !important; letter-spacing:2px !important; text-transform:uppercase; cursor:pointer; }
+</style>
+<img class="nl-foto" src="galerie-band.jpg" width="1600" height="1200" alt="Die Band Funkzahn nach einem Auftritt">
 <div id="nl-gate" class="info-card" style="border-left-color:var(--orange);">
   <p>Das Anmeldeformular kommt von unserem Versanddienst ActiveCampaign (USA) und ist mit Google reCAPTCHA vor Spam geschützt. Beides laden wir erst, wenn du auf den Button klickst. Dabei werden Daten wie deine IP-Adresse an ActiveCampaign und Google übertragen, Google kann Cookies setzen.</p>
   <p>Im Newsletter werten wir aus, ob unsere E-Mails geöffnet und welche Links angeklickt werden. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
   <button type="button" id="nl-load" style="background:var(--orange); color:#000; border:none; padding:14px 28px; font-weight:700; font-size:13px; letter-spacing:2px; text-transform:uppercase; cursor:pointer; font-family:inherit; border-radius:4px;">Einverstanden – Formular laden</button>
   <p id="nl-error" role="alert" hidden>Das Formular konnte nicht geladen werden. Schreib uns an <a href="mailto:info@funkzahn.de">info@funkzahn.de</a>.</p>
 </div>
-<div class="_form_53"></div>
+<div id="nl-form"><div class="_form_53"></div></div>
 <script>
 document.getElementById('nl-load').addEventListener('click', function () {
   var button = this;

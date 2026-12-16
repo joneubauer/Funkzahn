@@ -82,9 +82,11 @@ footer { border-top:1px solid #1f1f1f; padding:36px clamp(16px,5vw,60px); backgr
 <style>
 .nl-foto { display:block; width:100%; height:auto; border-radius:8px; margin:0 0 20px; }
 /* Formular von ActiveCampaign im Stil der Website; Bild und Farben aus ActiveCampaign werden ueberschrieben */
-#nl-form#nl-form#nl-form form._form { background:#161616 !important; color:#ccc !important; border:1px solid #2a2a2a !important; border-top:4px solid #FF6B00 !important; border-radius:8px !important; max-width:100% !important; width:100% !important; box-sizing:border-box; margin:0 !important; padding:22px 18px !important; font-family:'Space Grotesk',sans-serif !important; }
+#nl-form#nl-form#nl-form form._form { background:#161616 !important; color:#ccc !important; border:1px solid #2a2a2a !important; border-top:4px solid #FF6B00 !important; border-radius:8px !important; max-width:100% !important; width:100% !important; box-sizing:border-box; margin:0 !important; padding:18px !important; font-family:'Space Grotesk',sans-serif !important; }
 #nl-form#nl-form#nl-form ._form-image, #nl-form#nl-form#nl-form ._form_element:has(._form-image) { display:none !important; }
 #nl-form#nl-form#nl-form ._form_element:has(> ._form-title):has(+ ._form_element > ._form-title) { display:none !important; }
+#nl-form#nl-form#nl-form ._x59028420, #nl-form#nl-form#nl-form ._x73638325, #nl-form#nl-form#nl-form ._x50162517 { display:none !important; }
+#nl-form#nl-form#nl-form ._x05636685, #nl-form#nl-form#nl-form ._x05636685 ._form-title { margin-top:0 !important; padding-top:0 !important; }
 #nl-form#nl-form#nl-form ._form-title { color:#fff !important; font-family:'Space Grotesk',sans-serif !important; font-size:16px !important; font-weight:600 !important; line-height:1.5 !important; letter-spacing:0 !important; margin:0 0 6px !important; }
 #nl-form#nl-form#nl-form p, #nl-form#nl-form#nl-form ._html-code, #nl-form#nl-form#nl-form ._form-thank-you, #nl-form#nl-form#nl-form label { color:#bbb !important; font-family:'Space Grotesk',sans-serif !important; font-size:13px !important; line-height:1.6 !important; letter-spacing:0 !important; }
 #nl-form#nl-form#nl-form ._form-thank-you { color:#fff !important; font-size:15px !important; }
@@ -105,6 +107,11 @@ document.getElementById('nl-load').addEventListener('click', function () {
   var button = this;
   button.disabled = true;
   document.getElementById('nl-error').hidden = true;
+  // reCAPTCHA in der dunklen Ansicht: Attribut setzen, sobald das Formular eingefuegt ist und bevor Google es zeichnet
+  new MutationObserver(function (changes, observer) {
+    var captcha = document.querySelector('#nl-form .g-recaptcha');
+    if (captcha) { captcha.setAttribute('data-theme', 'dark'); observer.disconnect(); }
+  }).observe(document.getElementById('nl-form'), { childList: true, subtree: true });
   var s = document.createElement('script');
   s.src = 'https://antropov.activehosted.com/f/embed.php?id=53';
   s.charset = 'utf-8';

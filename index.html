@@ -592,7 +592,7 @@ footer { border-top: 1px solid var(--black-3); padding: 40px clamp(16px, 5vw, 60
 
 @media (max-width: 760px) {
   .cassette-player { grid-template-columns: 1fr; }
-  .cassette { max-width: 380px; margin: 0 auto; }
+  .cassette { max-width: 380px; margin: 0 auto; width: 100%; }
 }
 
 /* ═══ MEDIATHEK GALERIE ═══ */
@@ -667,106 +667,110 @@ footer { border-top: 1px solid var(--black-3); padding: 40px clamp(16px, 5vw, 60
 
 @keyframes ticketWiggle { 0%,100%{transform:rotate(-8deg);} 50%{transform:rotate(8deg);} }
 
-/* ═══ REALISTISCHE 80ER KASSETTE ═══ */
-.cassette { perspective: 1000px; }
+/* ═══ REALISTISCHE 80ER KASSETTE (Compact-Cassette-Format 100 × 63,5 mm) ═══ */
+.cassette { perspective: 1000px; width: 100%; }
 .cassette-shell {
   position: relative;
-  aspect-ratio: 1.6 / 1;
+  container-type: inline-size;
+  aspect-ratio: 100 / 63.5;
+  width: 100%;
   background: linear-gradient(160deg, #3a3d44 0%, #25272c 45%, #1a1c20 100%);
-  border-radius: 10px;
-  padding: 6%;
+  border-radius: 2.2cqw;
   box-shadow: 0 24px 60px rgba(0,0,0,0.7), inset 0 2px 2px rgba(255,255,255,0.12), inset 0 -3px 8px rgba(0,0,0,0.6);
   border: 1px solid #45484f;
+  overflow: hidden;
 }
-/* Screws in the corners + center */
-.screw { position: absolute; width: 11px; height: 11px; border-radius: 50%;
+/* Schrauben: vier Ecken + Mitte unten */
+.screw { position: absolute; width: 3.2cqw; height: 3.2cqw; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #888, #333);
-  box-shadow: inset 0 0 0 1px #1a1a1a, 0 1px 1px rgba(255,255,255,0.1); }
-.screw::after { content:''; position:absolute; inset:3px; background:linear-gradient(45deg,transparent 44%,#1a1a1a 44%,#1a1a1a 56%,transparent 56%); }
-.screw-tl { top: 9px; left: 9px; } .screw-tr { top: 9px; right: 9px; }
-.screw-bl { bottom: 9px; left: 9px; } .screw-br { bottom: 9px; right: 9px; }
-.screw-mid { bottom: 9px; left: 50%; transform: translateX(-50%); }
-/* Label sticker area */
+  box-shadow: inset 0 0 0 1px #1a1a1a, 0 1px 1px rgba(255,255,255,0.1); z-index: 3; }
+.screw::after { content:''; position:absolute; inset:25%; background:linear-gradient(45deg,transparent 42%,#1a1a1a 42%,#1a1a1a 58%,transparent 58%); }
+.screw-tl { top: 2.6cqw; left: 2.6cqw; } .screw-tr { top: 2.6cqw; right: 2.6cqw; }
+.screw-bl { bottom: 2.6cqw; left: 2.6cqw; } .screw-br { bottom: 2.6cqw; right: 2.6cqw; }
+.screw-mid { bottom: 3.4cqw; left: 50%; transform: translateX(-50%); }
+
+/* Etikett (Papier-Sticker) oben */
 .cass-label-area {
+  position: absolute; left: 8.5cqw; right: 8.5cqw; top: 4.5cqw; height: 38cqw;
   background: linear-gradient(180deg, #f0e9d8 0%, #e6dcc4 100%);
-  border-radius: 5px; padding: 5% 4% 4%;
-  display: flex; align-items: center; gap: 8px;
+  border-radius: 1.2cqw;
   box-shadow: inset 0 1px 3px rgba(0,0,0,0.2), 0 1px 0 rgba(255,255,255,0.3);
-  position: relative; min-width: 0;
+  min-width: 0; overflow: hidden;
 }
-.cass-label-stripes { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 22px; flex-shrink: 0; }
-.cass-label-stripes span { height: 5px; border-radius: 2px; }
+/* Beschriftungsfeld (oberer Teil des Etiketts) */
+.cass-label-head {
+  position: absolute; left: 3cqw; right: 3cqw; top: 2.2cqw; height: 16cqw;
+  display: flex; align-items: center; gap: 2.4cqw; min-width: 0;
+}
+.cass-label-stripes { display: flex; flex-direction: column; justify-content: center; gap: 1.2cqw; width: 5cqw; flex-shrink: 0; }
+.cass-label-stripes span { height: 1.4cqw; border-radius: 0.5cqw; }
 .cass-label-stripes span:nth-child(1) { background: #d4541a; }
 .cass-label-stripes span:nth-child(2) { background: #e8902a; }
 .cass-label-stripes span:nth-child(3) { background: #c23818; }
-.cass-logo { width: clamp(22px, 5vw, 32px); height: clamp(22px, 5vw, 32px); flex-shrink: 0; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); align-self: center; }
+.cass-logo { width: 9cqw; height: 9cqw; flex-shrink: 0; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); align-self: center; }
 .cass-label-text { flex: 1; min-width: 0; text-align: center; }
-.cass-brand { font-family: 'Bebas Neue', sans-serif; font-size: clamp(16px, 3vw, 24px); letter-spacing: 3px; color: #2a1a0a; line-height: 1; }
-.cass-title { font-family: 'Permanent Marker', cursive; font-size: clamp(14px, 2.4vw, 20px); color: #1a3a8a; margin: 4px 0; min-height: 1.2em; }
-.cass-type { font-size: 8px; letter-spacing: 1px; color: #8a7a5a; font-weight: 600; }
-/* Window */
+.cass-brand { font-family: 'Bebas Neue', sans-serif; font-size: 5.8cqw; letter-spacing: 0.9cqw; color: #2a1a0a; line-height: 1; }
+.cass-title { font-family: 'Permanent Marker', cursive; font-size: 4.6cqw; color: #1a3a8a; margin: 0.8cqw 0; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cass-type { font-size: 2.3cqw; letter-spacing: 0.25cqw; color: #8a7a5a; font-weight: 600; white-space: nowrap; }
+/* Sichtfenster mit den zwei Wickelkernen (unten im Etikett) */
 .cass-window {
-  margin-top: 6%;
+  position: absolute; left: 20cqw; right: 20cqw; bottom: 2.4cqw; height: 15.5cqw;
   background: linear-gradient(180deg, #15171b, #0c0d10);
-  border-radius: 6px; height: 34%;
-  display: flex; align-items: center; justify-content: space-around;
-  padding: 0 8%;
-  box-shadow: inset 0 3px 14px rgba(0,0,0,0.9);
-  border: 1px solid #0a0a0a; position: relative;
+  border-radius: 2cqw;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2cqw;
+  box-shadow: inset 0 3px 10px rgba(0,0,0,0.9);
+  border: 1px solid #0a0a0a;
 }
-.cass-window::before { /* center tape path line */
-  content: ''; position: absolute; left: 12%; right: 12%; top: 50%; height: 30%;
+.cass-window::before { /* Bandstrecke zwischen den Spulen */
+  content: ''; position: absolute; left: 12%; right: 12%; top: 50%; height: 34%;
   transform: translateY(-50%);
-  background: linear-gradient(180deg, transparent, rgba(90,58,24,0.25), transparent);
+  background: linear-gradient(180deg, transparent, rgba(90,58,24,0.35), transparent);
 }
 .cass-reel {
-  width: 24%; aspect-ratio: 1; border-radius: 50%;
+  height: 12.2cqw; aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle, #1a1a1e 0 30%, #0d0d10 31%);
   position: relative; display: flex; align-items: center; justify-content: center;
   border: 1px solid #2a2a2e;
 }
-/* The toothed hub (where the pencil goes!) */
+/* Gezahnter Wickelkern */
 .cass-reel::after {
-  content: ''; position: absolute; width: 34%; height: 34%; border-radius: 50%;
+  content: ''; position: absolute; width: 38%; height: 38%; border-radius: 50%;
   background: #e8902a;
   box-shadow: 0 0 0 2px #1a1a1e,
-    0 -7px 0 -4px #ccc, 0 7px 0 -4px #ccc, -7px 0 0 -4px #ccc, 7px 0 0 -4px #ccc,
-    5px 5px 0 -4px #ccc, -5px -5px 0 -4px #ccc, 5px -5px 0 -4px #ccc, -5px 5px 0 -4px #ccc;
+    0 -0.7cqw 0 -0.3cqw #ccc, 0 0.7cqw 0 -0.3cqw #ccc, -0.7cqw 0 0 -0.3cqw #ccc, 0.7cqw 0 0 -0.3cqw #ccc,
+    0.5cqw 0.5cqw 0 -0.3cqw #ccc, -0.5cqw -0.5cqw 0 -0.3cqw #ccc, 0.5cqw -0.5cqw 0 -0.3cqw #ccc, -0.5cqw 0.5cqw 0 -0.3cqw #ccc;
 }
-/* Tape wound on reel */
+/* Aufgewickeltes Band */
 .cass-tape-wind {
-  position: absolute; width: 78%; height: 78%; border-radius: 50%;
+  position: absolute; width: 86%; height: 86%; border-radius: 50%;
   background: radial-gradient(circle, transparent 38%, #4a3018 39%, #3a2510 70%, #2a1a0a 100%);
   opacity: 0.85;
 }
-.cass-tape-wind.small { width: 58%; height: 58%; background: radial-gradient(circle, transparent 48%, #4a3018 49%, #3a2510 100%); }
+.cass-tape-wind.small { width: 64%; height: 64%; background: radial-gradient(circle, transparent 48%, #4a3018 49%, #3a2510 100%); }
 .cass-spokes { display: none; }
 .cass-reel.spinning { animation: reelSpin 1.4s linear infinite; }
 @keyframes reelSpin { to { transform: rotate(360deg); } }
-/* Bottom edge with the two pencil holes + felt pad */
+/* Unterkante: Trapez mit zwei Spullöchern und Bandöffnungen */
 .cass-bottom {
-  margin-top: 5%; display: flex; align-items: center; justify-content: center; gap: 14%;
-  position: relative; height: 14%;
+  position: absolute; left: 17cqw; right: 17cqw; bottom: 0; height: 15.5cqw;
+  background: linear-gradient(180deg, #202227, #17181c);
+  clip-path: polygon(0 0, 100% 0, 93% 100%, 7% 100%);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 9cqw 0 9cqw;
 }
 .cass-hole {
-  width: 20px; height: 20px; border-radius: 50%;
+  width: 5.2cqw; height: 5.2cqw; border-radius: 50%;
   background: radial-gradient(circle at 40% 40%, #0a0a0a, #000);
-  box-shadow: inset 0 0 0 3px #45484f, inset 0 0 6px #000;
-  position: relative;
+  box-shadow: inset 0 0 0 0.7cqw #45484f, inset 0 0 6px #000;
+  position: relative; margin-top: -2cqw;
 }
-.cass-hole::after { /* sprocket teeth */
-  content:''; position:absolute; inset:4px; border-radius:50%;
+.cass-hole::after { /* Zähne */
+  content:''; position:absolute; inset:18%; border-radius:50%;
   background: conic-gradient(#555 0 10deg, transparent 10deg 50deg, #555 50deg 60deg, transparent 60deg 100deg, #555 100deg 110deg, transparent 110deg 150deg, #555 150deg 160deg, transparent 160deg 200deg, #555 200deg 210deg, transparent 210deg 250deg, #555 250deg 260deg, transparent 260deg 300deg, #555 300deg 310deg, transparent 310deg 360deg);
 }
-.cass-felt {
-  width: 30%; height: 10px; border-radius: 3px;
-  background: linear-gradient(180deg, #2a2a2e, #1a1a1e);
-  border: 1px solid #0a0a0a;
-}
-.cass-pencil-hint {
-  text-align: center; margin-top: 8%; font-size: 12px; color: var(--orange);
-  font-weight: 600; letter-spacing: 0.3px; transition: opacity 0.3s;
-}
+.cass-felt { display: none; }
 
 /* ════════ MOBILE OPTIMIERUNG (iPhone & Co.) ════════ */
 @media (max-width: 768px) {
@@ -784,7 +788,7 @@ footer { border-top: 1px solid var(--black-3); padding: 40px clamp(16px, 5vw, 60
 
   /* Cassette player full width */
   .cassette-player { grid-template-columns: 1fr; gap: 24px; }
-  .cassette-shell { max-width: 360px; margin: 0 auto; }
+  .cassette { max-width: 380px; margin: 0 auto; }
   .tape-vol { margin-left: 0; width: 100%; }
   .tape-vol input { flex: 1; }
   .tape-buttons { flex-wrap: wrap; }
@@ -824,9 +828,6 @@ footer { border-top: 1px solid var(--black-3); padding: 40px clamp(16px, 5vw, 60
   .nav-wordmark { font-size: 22px; letter-spacing: 2px; }
   .tape-heading { font-size: 24px; }
   .gallery-grid { grid-auto-rows: 120px; }
-  /* Cassette readable */
-  .cass-brand { font-size: 18px; }
-  .cass-title { font-size: 15px; }
   .lb-caption { font-size: 13px; }
 }
 
@@ -1233,33 +1234,33 @@ footer.fz-footer { border-top:1px solid #1f1f1f; padding:36px 10px; background:#
           <span class="screw screw-mid"></span>
           <!-- top label area -->
           <div class="cass-label-area">
-            <div class="cass-label-stripes"><span></span><span></span><span></span></div>
-            <img class="cass-logo" src="fz-zahn-logo.png" alt="Funkzahn Logo">
-            <div class="cass-label-text">
-              <div class="cass-brand">FUNKZAHN</div>
-              <div class="cass-title" id="cassetteLabel">Tough Talk</div>
-              <div class="cass-type">NORMAL POSITION · 90 min</div>
+            <div class="cass-label-head">
+              <div class="cass-label-stripes"><span></span><span></span><span></span></div>
+              <img class="cass-logo" src="fz-zahn-logo.png" alt="Funkzahn Logo">
+              <div class="cass-label-text">
+                <div class="cass-brand">FUNKZAHN</div>
+                <div class="cass-title" id="cassetteLabel">Tough Talk</div>
+                <div class="cass-type">NORMAL POSITION · 90 min</div>
+              </div>
+              <div class="cass-label-stripes right"><span></span><span></span><span></span></div>
             </div>
-            <div class="cass-label-stripes right"><span></span><span></span><span></span></div>
-          </div>
-          <!-- window with reels -->
-          <div class="cass-window">
-            <div class="cass-reel cass-reel-l" id="reelL">
-              <div class="cass-spokes"></div>
-              <div class="cass-tape-wind"></div>
-            </div>
-            <div class="cass-reel cass-reel-r" id="reelR">
-              <div class="cass-spokes"></div>
-              <div class="cass-tape-wind small"></div>
+            <!-- window with reels -->
+            <div class="cass-window">
+              <div class="cass-reel cass-reel-l" id="reelL">
+                <div class="cass-spokes"></div>
+                <div class="cass-tape-wind"></div>
+              </div>
+              <div class="cass-reel cass-reel-r" id="reelR">
+                <div class="cass-spokes"></div>
+                <div class="cass-tape-wind small"></div>
+              </div>
             </div>
           </div>
           <!-- bottom: the tape exposure + holes for pencil -->
           <div class="cass-bottom">
-            <div class="cass-hole left" title="Spulloch"></div>
-            <div class="cass-felt"></div>
-            <div class="cass-hole right" title="Spulloch"></div>
+            <div class="cass-hole left"></div>
+            <div class="cass-hole right"></div>
           </div>
-          <div class="cass-pencil-hint" id="pencilHint">✏️ Tipp: Drück Play – die Spulen drehen!</div>
         </div>
       </div>
 
@@ -2476,7 +2477,6 @@ function onTapePlaying() {
   document.getElementById('tapePlay').textContent = '⏸';
   document.getElementById('reelL').classList.add('spinning');
   document.getElementById('reelR').classList.add('spinning');
-  var ph = document.getElementById('pencilHint'); if (ph) ph.textContent = '▶ Spielt ab – die Bandspulen drehen sich';
   renderTracklist();
   tickTape();
 }
@@ -2485,7 +2485,6 @@ function onTapePaused() {
   document.getElementById('tapePlay').textContent = '▶';
   document.getElementById('reelL').classList.remove('spinning');
   document.getElementById('reelR').classList.remove('spinning');
-  var ph2 = document.getElementById('pencilHint'); if (ph2) ph2.textContent = '✏️ Pausiert – mit dem Bleistift weiterspulen?';
   renderTracklist();
   if (tapeRAF) cancelAnimationFrame(tapeRAF);
 }

@@ -296,6 +296,10 @@ img { max-width: 100%; display: block; }
 .setlist-toggle-count { font-size: 12px; color: var(--orange); font-weight: 600; background: rgba(255,107,0,0.12); padding: 2px 9px; border-radius: 20px; }
 .setlist-chevron { font-size: 18px; color: var(--orange); transition: transform 0.25s; flex-shrink: 0; }
 .setlist-wrap.open .setlist-chevron { transform: rotate(180deg); }
+.setlist-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.setlist-preview .song-item { border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+.setlist-preview-more { grid-column: 1 / -1; background: none; border: none; color: var(--orange); font-family: inherit; font-size: 13px; font-weight: 600; padding: 10px; min-height: 40px; cursor: pointer; }
+.setlist-wrap.open .setlist-preview { display: none; }
 .setlist-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
 .setlist-wrap.open .setlist-body { grid-template-rows: 1fr; }
 .setlist-body-inner { overflow: hidden; }
@@ -1105,9 +1109,10 @@ footer.fz-footer { border-top:1px solid #1f1f1f; padding:36px 10px; background:#
   </div>
   <div class="setlist-wrap" id="setlistWrap">
     <button class="setlist-toggle" onclick="toggleSetlist()" id="setlistToggleBtn" aria-expanded="false">
-      <span class="setlist-toggle-title">🎶 Setlist anzeigen <span class="setlist-toggle-count" id="setlistCount"></span></span>
+      <span class="setlist-toggle-title">🎶 <span id="setlistToggleLabel">Ganze Setlist anzeigen</span> <span class="setlist-toggle-count" id="setlistCount"></span></span>
       <span class="setlist-chevron">▾</span>
     </button>
+    <div class="setlist-preview" id="setlistPreview"></div>
     <div class="setlist-body">
       <div class="setlist-body-inner">
         <div class="setlist-filters" id="setlistFilters"></div>
@@ -1549,11 +1554,27 @@ function toggleSetlist() {
   setlistOpen = !setlistOpen;
   document.getElementById('setlistWrap').classList.toggle('open', setlistOpen);
   document.getElementById('setlistToggleBtn').setAttribute('aria-expanded', setlistOpen);
+  document.getElementById('setlistToggleLabel').textContent = setlistOpen ? 'Setlist ausblenden' : 'Ganze Setlist anzeigen';
 }
 
 function setGenreFilter(g) {
   activeGenreFilter = g;
   renderSongs();
+}
+
+// Kostprobe, die bei zugeklappter Setlist sichtbar ist (Titel wie in songs)
+const previewTitles = ['Superstition', 'Play that funky music', 'September', 'Uptown funk', 'Respect', 'Pick up the pieces'];
+
+function renderPreview() {
+  const picks = previewTitles.map(t => songs.find(s => s.t === t)).filter(Boolean);
+  document.getElementById('setlistPreview').innerHTML = picks.map(s => `
+    <div class="song-item" onclick="toggleSetlist()">
+      <div class="song-meta">
+        <div class="song-title">${s.t}</div>
+        <div class="song-artist">${s.a}</div>
+      </div>
+    </div>`).join('') +
+    `<button class="setlist-preview-more" onclick="toggleSetlist()">+ ${songs.length - picks.length} weitere Songs</button>`;
 }
 
 function renderSongs() {
@@ -2512,7 +2533,7 @@ updateTapeDisplay();
 // ───────────────────────────────
 
 // Init
-renderBand(); renderSongs(); renderLocations(); renderGallery(); renderBeatGrid();
+renderBand(); renderSongs(); renderPreview(); renderLocations(); renderGallery(); renderBeatGrid();
 
 // Gig-Countdown (Leiste + Hero-Karte)
 (function() {

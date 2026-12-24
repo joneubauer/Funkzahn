@@ -956,6 +956,11 @@ footer.fz-footer { border-top:1px solid #1f1f1f; padding:36px 10px; background:#
   .video-grid { grid-template-columns: 1fr; gap: 8px; }
 }
 </style>
+<script>
+// Seite startet immer ganz oben: keine gemerkte Scrollposition, alter #groove-Link wird entfernt
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash === '#groove') history.replaceState(null, '', location.pathname + location.search);
+</script>
 </head>
 <body>
 <a href="#main" class="skip-link">Zum Inhalt springen</a>
@@ -969,7 +974,7 @@ footer.fz-footer { border-top:1px solid #1f1f1f; padding:36px 10px; background:#
   <div class="nav-links">
     <a href="#band">Band</a>
     <a href="#repertoire">Repertoire</a>
-    <a href="#groove">Groove Lab</a>
+    <a href="#groove" onclick="scrollToId('groove'); return false;">Groove Lab</a>
     <a href="#media">Media</a>
     <a href="#live">Live</a>
     <a href="#kontakt">Kontakt</a>
@@ -983,7 +988,7 @@ footer.fz-footer { border-top:1px solid #1f1f1f; padding:36px 10px; background:#
 <div class="mobile-menu" id="mobileMenu">
   <a href="#band" onclick="closeMobile()">Band</a>
   <a href="#repertoire" onclick="closeMobile()">Repertoire</a>
-  <a href="#groove" onclick="closeMobile()">Groove Lab</a>
+  <a href="#groove" onclick="closeMobile(); scrollToId('groove'); return false;">Groove Lab</a>
   <a href="#media" onclick="closeMobile()">Media</a>
   <a href="#live" onclick="closeMobile()">Live</a>
   <a href="#kontakt" onclick="closeMobile()">Kontakt</a>
